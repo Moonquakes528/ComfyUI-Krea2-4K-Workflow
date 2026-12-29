@@ -1,17 +1,17 @@
 {
-  "last_node_id": 47,
-  "last_link_id": 74,
+  "last_node_id": 53,
+  "last_link_id": 83,
   "nodes": [
     {
       "id": 1,
       "type": "Fast Groups Muter (rgthree)",
       "pos": [
         45,
-        125
+        122
       ],
       "size": [
         425,
-        133
+        155
       ],
       "flags": {},
       "order": 0,
@@ -25,10 +25,10 @@
           "slot_index": 0
         }
       ],
-      "title": "闸口总开关 · 勾选启用 2 / 3 / 4",
+      "title": "路线 · 全关只看草稿 / 3 + 5 精修保存",
       "properties": {
         "matchColors": "",
-        "matchTitle": "^闸口 [234]",
+        "matchTitle": "^闸口 [2345]",
         "showNav": true,
         "showAllGraphs": true,
         "sort": "alphanumeric",
@@ -216,45 +216,37 @@
     },
     {
       "id": 6,
-      "type": "CLIPTextEncode",
+      "type": "PrimitiveStringMultiline",
+      "title": "基础提示词 · Base prompt",
       "pos": [
         45,
-        765
+        772
       ],
       "size": [
         425,
-        163
+        230
       ],
       "flags": {},
       "order": 5,
       "mode": 0,
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 3
-        }
-      ],
+      "inputs": [],
       "outputs": [
         {
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
+          "name": "STRING",
+          "type": "STRING",
           "links": [
-            4,
-            6,
-            16,
-            37,
-            51
+            75,
+            76,
+            79
           ],
           "slot_index": 0
         }
       ],
-      "title": "正向提示词",
       "properties": {
-        "Node name for S&R": "CLIPTextEncode"
+        "Node name for S&R": "PrimitiveStringMultiline"
       },
       "widgets_values": [
-        "clean Japanese anime illustration, a calm young girl with silver-white bob hair standing by a sunlit window seat, wearing a cream knit sweater, soft afternoon light, delicate expressive eyes, crisp lineart, minimal quiet background"
+        "Cinematic Japanese anime background art, wide landscape illustration. In the left foreground, a young adult woman in profile with windswept short dark hair, a jade hairpin, an ivory cable-knit sweater and a bright vermilion scarf leans on the wooden railing of a seaside train platform, gazing to the right. Below, terracotta rooftops tumble to a turquoise bay with tiny white sailboats, distant islands and towering sunlit summer clouds. Amber rim light, deep blue shadows, fine ink contours, luminous hand-painted gouache, atmospheric perspective, intricate coastal architecture, expressive painterly brushwork."
       ]
     },
     {
@@ -262,7 +254,7 @@
       "type": "ConditioningZeroOut",
       "pos": [
         510,
-        659
+        733
       ],
       "size": [
         420,
@@ -304,7 +296,7 @@
       "type": "Seed (rgthree)",
       "pos": [
         45,
-        325
+        340
       ],
       "size": [
         425,
@@ -348,7 +340,7 @@
       "type": "EmptyLatentImage",
       "pos": [
         45,
-        585
+        597
       ],
       "size": [
         425,
@@ -383,25 +375,23 @@
       "type": "Note",
       "pos": [
         510,
-        811
+        894
       ],
       "size": [
-        420,
-        70
+        410,
+        125
       ],
-      "flags": {
-        "collapsed": true
-      },
+      "flags": {},
       "order": 9,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "使用指南",
+      "title": "操作说明 · Quick guide",
       "properties": {
         "Node name for S&R": "Note"
       },
       "widgets_values": [
-        "同一画风 · 4K 多阶段超分精修工作台\n\n三个 LoRA 加载器均为空，可直接使用底模。如需搭配，在相应节点点击 Add Lora，选择本机文件并调整权重。\n\n1. 在左侧输入提示词，可选一款主画风。\n2. 暂时关闭闸口 2、3、4，查看闸口 1 的构图预览。满意后固定本次种子。\n3. 按需开启闸口 2 调光。打开闸口 3 做 2K 结构精修。需要进一步处理纹理时，再开启闸口 4。\n4. 闸口 5 自动放大并保存。初始画布为 1280 × 720 时，默认路线输出 3840 × 2160。关闭闸口 3 后，如需直出 4K，可将末端放大模型换为 4x-AnimeSharp，缩放保持 0.75。"
+        "全关 → 选构图，回收上次种子固定。\n仅开 5 → 纯超分 3×。开 3 + 5 → 精修 3×。\n2、4 仅按需开启，附加词各自独立。\nDraft: all off. Fix seed, then 5 or 3 + 5."
       ]
     },
     {
@@ -534,7 +524,7 @@
       ],
       "size": [
         380,
-        385
+        460
       ],
       "flags": {},
       "order": 12,
@@ -558,15 +548,15 @@
       "type": "Power Lora Loader (rgthree)",
       "pos": [
         45,
-        1185
+        1275
       ],
       "size": [
         390,
-        230
+        146
       ],
       "flags": {},
       "order": 13,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "model",
@@ -591,7 +581,9 @@
         {
           "name": "CLIP",
           "type": "CLIP",
-          "links": [],
+          "links": [
+            77
+          ],
           "slot_index": 1
         }
       ],
@@ -615,7 +607,7 @@
       "type": "KSampler",
       "pos": [
         45,
-        1500
+        1782
       ],
       "size": [
         390,
@@ -623,7 +615,7 @@
       ],
       "flags": {},
       "order": 14,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "model",
@@ -684,7 +676,7 @@
       "type": "VAEDecodeTiled",
       "pos": [
         45,
-        1850
+        2120
       ],
       "size": [
         390,
@@ -694,7 +686,7 @@
         "collapsed": true
       },
       "order": 15,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "samples",
@@ -735,15 +727,15 @@
       "type": "PreviewImage",
       "pos": [
         470,
-        1185
+        1275
       ],
       "size": [
         335,
-        355
+        432
       ],
       "flags": {},
       "order": 16,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "images",
@@ -763,7 +755,7 @@
       "type": "ImageStitch",
       "pos": [
         45,
-        1940
+        2192
       ],
       "size": [
         390,
@@ -773,7 +765,7 @@
         "collapsed": true
       },
       "order": 17,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "image1",
@@ -812,15 +804,15 @@
       "type": "PreviewImage",
       "pos": [
         470,
-        1625
+        1782
       ],
       "size": [
         335,
-        355
+        432
       ],
       "flags": {},
       "order": 18,
-      "mode": 0,
+      "mode": 2,
       "inputs": [
         {
           "name": "images",
@@ -840,7 +832,7 @@
       "type": "Any Switch (rgthree)",
       "pos": [
         505,
-        1044
+        1120
       ],
       "size": [
         235,
@@ -889,7 +881,7 @@
       "type": "Any Switch (rgthree)",
       "pos": [
         805,
-        1044
+        1120
       ],
       "size": [
         235,
@@ -937,7 +929,7 @@
       "type": "EricKrea2DeGrid",
       "pos": [
         885,
-        1185
+        1275
       ],
       "size": [
         355,
@@ -993,14 +985,16 @@
       "id": 23,
       "type": "UpscaleModelLoader",
       "pos": [
-        885,
-        1255
+        510,
+        811
       ],
       "size": [
         355,
         62
       ],
-      "flags": {},
+      "flags": {
+        "collapsed": true
+      },
       "order": 22,
       "mode": 0,
       "inputs": [],
@@ -1009,12 +1003,13 @@
           "name": "UPSCALE_MODEL",
           "type": "UPSCALE_MODEL",
           "links": [
-            31
+            31,
+            83
           ],
           "slot_index": 0
         }
       ],
-      "title": "结构精修放大模型 · 4 倍",
+      "title": "共用 4× · 结构 / 直出",
       "properties": {
         "Node name for S&R": "UpscaleModelLoader"
       },
@@ -1027,7 +1022,7 @@
       "type": "ImageUpscaleWithModel",
       "pos": [
         885,
-        1385
+        1355
       ],
       "size": [
         355,
@@ -1071,7 +1066,7 @@
       "type": "ImageScaleBy",
       "pos": [
         885,
-        1455
+        1435
       ],
       "size": [
         355,
@@ -1111,7 +1106,7 @@
       "type": "VAEEncodeTiled",
       "pos": [
         885,
-        1605
+        1595
       ],
       "size": [
         355,
@@ -1160,7 +1155,7 @@
       "type": "KSampler",
       "pos": [
         885,
-        1670
+        1669
       ],
       "size": [
         355,
@@ -1229,7 +1224,7 @@
       "type": "VAEDecodeTiled",
       "pos": [
         885,
-        1990
+        2010
       ],
       "size": [
         355,
@@ -1279,11 +1274,11 @@
       "type": "PreviewImage",
       "pos": [
         1275,
-        1185
+        1275
       ],
       "size": [
         360,
-        795
+        940
       ],
       "flags": {},
       "order": 28,
@@ -1307,7 +1302,7 @@
       "type": "Any Switch (rgthree)",
       "pos": [
         1440,
-        1044
+        1120
       ],
       "size": [
         235,
@@ -1356,7 +1351,7 @@
       "type": "Any Switch (rgthree)",
       "pos": [
         1740,
-        1044
+        1120
       ],
       "size": [
         235,
@@ -1404,11 +1399,11 @@
       "type": "Power Lora Loader (rgthree)",
       "pos": [
         1715,
-        1185
+        1275
       ],
       "size": [
         390,
-        230
+        146
       ],
       "flags": {},
       "order": 31,
@@ -1437,7 +1432,9 @@
         {
           "name": "CLIP",
           "type": "CLIP",
-          "links": [],
+          "links": [
+            80
+          ],
           "slot_index": 1
         }
       ],
@@ -1461,7 +1458,7 @@
       "type": "KSampler",
       "pos": [
         1715,
-        1500
+        1782
       ],
       "size": [
         390,
@@ -1529,7 +1526,7 @@
       "type": "VAEDecodeTiled",
       "pos": [
         1715,
-        1850
+        2120
       ],
       "size": [
         390,
@@ -1580,11 +1577,11 @@
       "type": "PreviewImage",
       "pos": [
         2140,
-        1185
+        1275
       ],
       "size": [
         335,
-        355
+        432
       ],
       "flags": {},
       "order": 34,
@@ -1608,7 +1605,7 @@
       "type": "ImageStitch",
       "pos": [
         1715,
-        1940
+        2192
       ],
       "size": [
         390,
@@ -1657,11 +1654,11 @@
       "type": "PreviewImage",
       "pos": [
         2140,
-        1625
+        1782
       ],
       "size": [
         335,
-        355
+        432
       ],
       "flags": {},
       "order": 36,
@@ -1828,12 +1825,12 @@
       "id": 41,
       "type": "SaveImage",
       "pos": [
-        1855,
+        1850,
         125
       ],
       "size": [
-        300,
-        800
+        620,
+        875
       ],
       "flags": {},
       "order": 40,
@@ -1846,7 +1843,7 @@
         }
       ],
       "outputs": [],
-      "title": "保存成品 PNG",
+      "title": "终图 · 自动保存 PNG",
       "properties": {
         "Node name for S&R": "SaveImage"
       },
@@ -1855,46 +1852,18 @@
       ]
     },
     {
-      "id": 43,
-      "type": "PreviewImage",
-      "pos": [
-        2185,
-        125
-      ],
-      "size": [
-        290,
-        800
-      ],
-      "flags": {},
-      "order": 42,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 74
-        }
-      ],
-      "outputs": [],
-      "title": "检查窗 5 · 终版预览",
-      "properties": {
-        "Node name for S&R": "PreviewImage"
-      },
-      "widgets_values": []
-    },
-    {
       "id": 44,
       "type": "UpscaleModelLoader",
       "pos": [
-        1475,
-        385
+        885,
+        2095
       ],
       "size": [
-        353,
-        62
+        355,
+        72
       ],
       "flags": {},
-      "order": 42,
+      "order": 41,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -1902,12 +1871,12 @@
           "name": "UPSCALE_MODEL",
           "type": "UPSCALE_MODEL",
           "links": [
-            70
+            82
           ],
           "slot_index": 0
         }
       ],
-      "title": "末端放大模型 · 默认 2 倍",
+      "title": "精修后末端模型 · 2×",
       "properties": {
         "Node name for S&R": "UpscaleModelLoader"
       },
@@ -1920,7 +1889,7 @@
       "type": "ImageUpscaleWithModel",
       "pos": [
         1475,
-        530
+        490
       ],
       "size": [
         353,
@@ -1929,7 +1898,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 43,
+      "order": 42,
       "mode": 0,
       "inputs": [
         {
@@ -1964,14 +1933,14 @@
       "type": "ImageScaleBy",
       "pos": [
         1475,
-        625
+        600
       ],
       "size": [
         353,
         82
       ],
       "flags": {},
-      "order": 44,
+      "order": 43,
       "mode": 0,
       "inputs": [
         {
@@ -2004,7 +1973,7 @@
       "type": "easy cleanGpuUsed",
       "pos": [
         1475,
-        809
+        785
       ],
       "size": [
         353,
@@ -2013,7 +1982,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 45,
+      "order": 44,
       "mode": 0,
       "inputs": [
         {
@@ -2027,8 +1996,7 @@
           "name": "output",
           "type": "*",
           "links": [
-            73,
-            74
+            73
           ],
           "slot_index": 0
         }
@@ -2036,6 +2004,291 @@
       "title": "收尾清理显存",
       "properties": {
         "Node name for S&R": "easy cleanGpuUsed"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 48,
+      "type": "CLIPTextEncode",
+      "pos": [
+        510,
+        655
+      ],
+      "size": [
+        385,
+        100
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 75,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4,
+            6,
+            37
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "基础文本编码",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 49,
+      "type": "StringConcatenate",
+      "title": "光影附加词 · Light / string_b",
+      "pos": [
+        45,
+        1485
+      ],
+      "size": [
+        390,
+        161
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 76,
+          "widget": {
+            "name": "string_a"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            78
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        " "
+      ]
+    },
+    {
+      "id": 50,
+      "type": "CLIPTextEncode",
+      "title": "光影独立编码",
+      "pos": [
+        45,
+        1713
+      ],
+      "size": [
+        370,
+        100
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 47,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 77
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 78,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 51,
+      "type": "StringConcatenate",
+      "title": "纹理附加词 · Texture / string_b",
+      "pos": [
+        1715,
+        1485
+      ],
+      "size": [
+        390,
+        161
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 79,
+          "widget": {
+            "name": "string_a"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            81
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        " "
+      ]
+    },
+    {
+      "id": 52,
+      "type": "CLIPTextEncode",
+      "title": "纹理独立编码",
+      "pos": [
+        1715,
+        1713
+      ],
+      "size": [
+        370,
+        100
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 49,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 80
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 81,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            51
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 53,
+      "type": "Any Switch (rgthree)",
+      "pos": [
+        1475,
+        390
+      ],
+      "size": [
+        353,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "UPSCALE_MODEL",
+          "link": 82,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "UPSCALE_MODEL",
+          "link": 83,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            70
+          ],
+          "slot_index": 0,
+          "dir": 4,
+          "label": "UPSCALE_MODEL"
+        }
+      ],
+      "title": "末端模型 · 3 开用 2× / 关用 4×",
+      "properties": {
+        "Node name for S&R": "Any Switch (rgthree)"
       },
       "widgets_values": []
     }
@@ -2061,13 +2314,13 @@
       3,
       5,
       1,
-      6,
+      48,
       0,
       "CLIP"
     ],
     [
       4,
-      6,
+      48,
       0,
       7,
       0,
@@ -2083,7 +2336,7 @@
     ],
     [
       6,
-      6,
+      48,
       0,
       11,
       1,
@@ -2163,7 +2416,7 @@
     ],
     [
       16,
-      6,
+      50,
       0,
       15,
       1,
@@ -2331,7 +2584,7 @@
     ],
     [
       37,
-      6,
+      48,
       0,
       27,
       1,
@@ -2443,7 +2696,7 @@
     ],
     [
       51,
-      6,
+      52,
       0,
       33,
       1,
@@ -2555,7 +2808,7 @@
     ],
     [
       70,
-      44,
+      53,
       0,
       45,
       0,
@@ -2586,90 +2839,154 @@
       "IMAGE"
     ],
     [
-      74,
-      47,
-      0,
-      43,
-      0,
-      "IMAGE"
-    ],
-    [
       64,
       39,
       0,
       40,
       0,
       "IMAGE"
+    ],
+    [
+      75,
+      6,
+      0,
+      48,
+      1,
+      "STRING"
+    ],
+    [
+      76,
+      6,
+      0,
+      49,
+      0,
+      "STRING"
+    ],
+    [
+      77,
+      14,
+      1,
+      50,
+      0,
+      "CLIP"
+    ],
+    [
+      78,
+      49,
+      0,
+      50,
+      1,
+      "STRING"
+    ],
+    [
+      79,
+      6,
+      0,
+      51,
+      0,
+      "STRING"
+    ],
+    [
+      80,
+      32,
+      1,
+      52,
+      0,
+      "CLIP"
+    ],
+    [
+      81,
+      51,
+      0,
+      52,
+      1,
+      "STRING"
+    ],
+    [
+      82,
+      44,
+      0,
+      53,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      83,
+      23,
+      0,
+      53,
+      1,
+      "UPSCALE_MODEL"
     ]
   ],
   "groups": [
     {
-      "title": "总控台 · 开关、种子、画幅与画风",
+      "title": "总控台 · Krea 2 Turbo",
       "bounding": [
         20,
         20,
         940,
-        940
+        1020
       ],
       "color": "#354f52",
       "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 1 · 构图与姿势",
+      "title": "闸口 1 · 构图 / Draft",
       "bounding": [
         990,
         20,
         430,
-        940
+        1020
       ],
       "color": "#3f789e",
       "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 2 · 光影与氛围",
+      "title": "闸口 2 · 光影 / Light",
       "bounding": [
         20,
-        1080,
+        1155,
         810,
-        935
+        1110
       ],
       "color": "#8c6d1f",
       "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 3 · 放大与结构精修",
+      "title": "闸口 3 · 结构 / Refine",
       "bounding": [
         860,
-        1080,
+        1155,
         800,
-        935
+        1110
       ],
       "color": "#4f6d7a",
       "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 4 · 微纹理精修",
+      "title": "闸口 4 · 纹理 / Texture",
       "bounding": [
         1690,
-        1080,
+        1155,
         810,
-        935
+        1110
       ],
       "color": "#3f6a4f",
       "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 5 · 超分与保存",
+      "title": "闸口 5 · 3× 保存 / Export",
       "bounding": [
         1450,
         20,
         1050,
-        940
+        1020
       ],
       "color": "#593930",
       "font_size": 24,
@@ -2679,7 +2996,7 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.45,
+      "scale": 0.39,
       "offset": [
         40,
         60
