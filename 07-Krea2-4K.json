@@ -6,12 +6,12 @@
       "id": 1,
       "type": "Fast Groups Muter (rgthree)",
       "pos": [
-        35,
-        65
+        45,
+        125
       ],
       "size": [
-        400,
-        130
+        425,
+        133
       ],
       "flags": {},
       "order": 0,
@@ -25,7 +25,7 @@
           "slot_index": 0
         }
       ],
-      "title": "🎛️ 闸口总开关（勾选启用 闸口 2 / 3 / 4）",
+      "title": "闸口总开关 · 勾选启用 2 / 3 / 4",
       "properties": {
         "matchColors": "",
         "matchTitle": "^闸口 [234]",
@@ -42,11 +42,11 @@
       "id": 2,
       "type": "UNETLoader",
       "pos": [
-        35,
-        670
+        510,
+        422
       ],
       "size": [
-        400,
+        420,
         82
       ],
       "flags": {
@@ -65,7 +65,7 @@
           "slot_index": 0
         }
       ],
-      "title": "底模（4060 默认 nvfp4，也可换 fp8_scaled）",
+      "title": "底模 · Krea 2 Turbo",
       "properties": {
         "Node name for S&R": "UNETLoader"
       },
@@ -78,11 +78,11 @@
       "id": 3,
       "type": "CLIPLoader",
       "pos": [
-        35,
-        704
+        510,
+        501
       ],
       "size": [
-        400,
+        420,
         106
       ],
       "flags": {
@@ -101,7 +101,7 @@
           "slot_index": 0
         }
       ],
-      "title": "文本编码器 Qwen3-VL 4B FP8",
+      "title": "文本编码器 · Qwen3-VL",
       "properties": {
         "Node name for S&R": "CLIPLoader"
       },
@@ -115,11 +115,11 @@
       "id": 4,
       "type": "VAELoader",
       "pos": [
-        35,
-        738
+        510,
+        580
       ],
       "size": [
-        400,
+        420,
         58
       ],
       "flags": {
@@ -154,11 +154,11 @@
       "id": 5,
       "type": "Power Lora Loader (rgthree)",
       "pos": [
-        455,
-        65
+        510,
+        125
       ],
       "size": [
-        460,
+        425,
         200
       ],
       "flags": {},
@@ -199,7 +199,7 @@
           "slot_index": 1
         }
       ],
-      "title": "🎨 主画风（可选 · Add Lora）",
+      "title": "主画风（可选 · Add Lora）",
       "properties": {
         "Show Strengths": "Single Strength",
         "Match": "",
@@ -218,12 +218,12 @@
       "id": 6,
       "type": "CLIPTextEncode",
       "pos": [
-        35,
-        452
+        45,
+        765
       ],
       "size": [
-        400,
-        200
+        425,
+        163
       ],
       "flags": {},
       "order": 5,
@@ -261,11 +261,11 @@
       "id": 7,
       "type": "ConditioningZeroOut",
       "pos": [
-        35,
-        772
+        510,
+        659
       ],
       "size": [
-        400,
+        420,
         40
       ],
       "flags": {
@@ -293,7 +293,7 @@
           "slot_index": 0
         }
       ],
-      "title": "空负向（Turbo 官方推荐）",
+      "title": "空负向条件",
       "properties": {
         "Node name for S&R": "ConditioningZeroOut"
       },
@@ -303,12 +303,12 @@
       "id": 8,
       "type": "Seed (rgthree)",
       "pos": [
-        35,
-        212
+        45,
+        325
       ],
       "size": [
-        400,
-        102
+        425,
+        191
       ],
       "flags": {},
       "order": 7,
@@ -347,12 +347,12 @@
       "id": 9,
       "type": "EmptyLatentImage",
       "pos": [
-        35,
-        330
+        45,
+        585
       ],
       "size": [
-        400,
-        106
+        425,
+        110
       ],
       "flags": {},
       "order": 8,
@@ -368,7 +368,7 @@
           "slot_index": 0
         }
       ],
-      "title": "初始 1K 画幅（1280×720 → 2K 2560×1440 → 4K 3840×2160）",
+      "title": "初始画幅 · 宽度 / 高度 / 批量",
       "properties": {
         "Node name for S&R": "EmptyLatentImage"
       },
@@ -382,11 +382,11 @@
       "id": 10,
       "type": "Note",
       "pos": [
-        35,
-        808
+        510,
+        811
       ],
       "size": [
-        400,
+        420,
         70
       ],
       "flags": {
@@ -408,12 +408,12 @@
       "id": 11,
       "type": "KSampler",
       "pos": [
-        965,
-        65
+        1015,
+        125
       ],
       "size": [
-        360,
-        265
+        380,
+        266
       ],
       "flags": {},
       "order": 10,
@@ -460,7 +460,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段1：1K 构图（8步 / denoise 1.0）",
+      "title": "阶段 1 · 构图初稿",
       "properties": {
         "Node name for S&R": "KSampler"
       },
@@ -478,11 +478,11 @@
       "id": 12,
       "type": "VAEDecodeTiled",
       "pos": [
-        965,
-        348
+        1015,
+        465
       ],
       "size": [
-        360,
+        380,
         82
       ],
       "flags": {
@@ -514,7 +514,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段1 解码（tile 512）",
+      "title": "阶段 1 · 分块解码",
       "properties": {
         "Node name for S&R": "VAEDecodeTiled"
       },
@@ -529,12 +529,12 @@
       "id": 13,
       "type": "PreviewImage",
       "pos": [
-        965,
-        395
+        1015,
+        540
       ],
       "size": [
-        360,
-        475
+        380,
+        385
       ],
       "flags": {},
       "order": 12,
@@ -547,7 +547,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 1：1K 构图原图",
+      "title": "检查窗 1 · 构图原图",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -557,12 +557,12 @@
       "id": 14,
       "type": "Power Lora Loader (rgthree)",
       "pos": [
-        35,
-        1000
+        45,
+        1185
       ],
       "size": [
-        410,
-        200
+        390,
+        230
       ],
       "flags": {},
       "order": 13,
@@ -595,7 +595,7 @@
           "slot_index": 1
         }
       ],
-      "title": "💡 光影与氛围（可选 · Add Lora）",
+      "title": "光影与氛围（可选 · Add Lora）",
       "properties": {
         "Show Strengths": "Single Strength",
         "Match": "",
@@ -614,11 +614,11 @@
       "id": 15,
       "type": "KSampler",
       "pos": [
-        35,
-        1640
+        45,
+        1500
       ],
       "size": [
-        410,
+        390,
         265
       ],
       "flags": {},
@@ -665,7 +665,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段2：同画幅调光重绘（12步 / denoise 0.28）",
+      "title": "阶段 2 · 同画幅调光",
       "properties": {
         "Node name for S&R": "KSampler"
       },
@@ -683,11 +683,11 @@
       "id": 16,
       "type": "VAEDecodeTiled",
       "pos": [
-        35,
-        1915
+        45,
+        1850
       ],
       "size": [
-        200,
+        390,
         40
       ],
       "flags": {
@@ -719,7 +719,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段2 解码（tile 512）",
+      "title": "阶段 2 · 分块解码",
       "properties": {
         "Node name for S&R": "VAEDecodeTiled"
       },
@@ -734,12 +734,12 @@
       "id": 17,
       "type": "PreviewImage",
       "pos": [
-        465,
-        1000
+        470,
+        1185
       ],
       "size": [
-        320,
-        455
+        335,
+        355
       ],
       "flags": {},
       "order": 16,
@@ -752,7 +752,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 2a：调光后单图",
+      "title": "检查窗 2a · 调光后",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -762,11 +762,11 @@
       "id": 18,
       "type": "ImageStitch",
       "pos": [
-        245,
-        1915
+        45,
+        1940
       ],
       "size": [
-        200,
+        390,
         40
       ],
       "flags": {
@@ -796,7 +796,7 @@
           "slot_index": 0
         }
       ],
-      "title": "拼图：阶段1 vs 阶段2",
+      "title": "拼图 · 调光前后",
       "properties": {
         "Node name for S&R": "ImageStitch"
       },
@@ -811,12 +811,12 @@
       "id": 19,
       "type": "PreviewImage",
       "pos": [
-        465,
-        1475
+        470,
+        1625
       ],
       "size": [
-        320,
-        455
+        335,
+        355
       ],
       "flags": {},
       "order": 18,
@@ -829,7 +829,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 2b：调光前后对比",
+      "title": "检查窗 2b · 调光前后对比",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -839,11 +839,11 @@
       "id": 20,
       "type": "Any Switch (rgthree)",
       "pos": [
-        760,
-        905
+        505,
+        1044
       ],
       "size": [
-        180,
+        235,
         36
       ],
       "flags": {
@@ -878,7 +878,7 @@
           "label": "IMAGE"
         }
       ],
-      "title": "自动路由：阶段2图 / 阶段1图",
+      "title": "自动路由 · 2 / 1 图像",
       "properties": {
         "Node name for S&R": "Any Switch (rgthree)"
       },
@@ -888,11 +888,11 @@
       "id": 21,
       "type": "Any Switch (rgthree)",
       "pos": [
-        960,
-        905
+        805,
+        1044
       ],
       "size": [
-        180,
+        235,
         36
       ],
       "flags": {
@@ -926,7 +926,7 @@
           "label": "LATENT"
         }
       ],
-      "title": "自动路由：阶段2潜空间 / 阶段1潜空间",
+      "title": "自动路由 · 2 / 1 潜空间",
       "properties": {
         "Node name for S&R": "Any Switch (rgthree)"
       },
@@ -936,11 +936,11 @@
       "id": 22,
       "type": "EricKrea2DeGrid",
       "pos": [
-        835,
-        1000
+        885,
+        1185
       ],
       "size": [
-        350,
+        355,
         60
       ],
       "flags": {
@@ -977,7 +977,7 @@
           "slot_index": 2
         }
       ],
-      "title": "去 2px VAE 网格（放大前防放大伪影）",
+      "title": "放大前抑制网格",
       "properties": {
         "Node name for S&R": "EricKrea2DeGrid"
       },
@@ -993,11 +993,11 @@
       "id": 23,
       "type": "UpscaleModelLoader",
       "pos": [
-        835,
-        1042
+        885,
+        1255
       ],
       "size": [
-        350,
+        355,
         62
       ],
       "flags": {},
@@ -1014,7 +1014,7 @@
           "slot_index": 0
         }
       ],
-      "title": "4x-AnimeSharp（二次元专用）",
+      "title": "结构精修放大模型 · 4 倍",
       "properties": {
         "Node name for S&R": "UpscaleModelLoader"
       },
@@ -1026,11 +1026,11 @@
       "id": 24,
       "type": "ImageUpscaleWithModel",
       "pos": [
-        835,
-        1122
+        885,
+        1385
       ],
       "size": [
-        350,
+        355,
         50
       ],
       "flags": {
@@ -1060,7 +1060,7 @@
           "slot_index": 0
         }
       ],
-      "title": "像素超分 4x",
+      "title": "像素超分",
       "properties": {
         "Node name for S&R": "ImageUpscaleWithModel"
       },
@@ -1070,11 +1070,11 @@
       "id": 25,
       "type": "ImageScaleBy",
       "pos": [
-        835,
-        1164
+        885,
+        1455
       ],
       "size": [
-        350,
+        355,
         82
       ],
       "flags": {},
@@ -1097,7 +1097,7 @@
           "slot_index": 0
         }
       ],
-      "title": "缩至精确 2.0x（2560×1440 标准 2K）",
+      "title": "缩放 · 4 倍后乘 0.50",
       "properties": {
         "Node name for S&R": "ImageScaleBy"
       },
@@ -1110,11 +1110,11 @@
       "id": 26,
       "type": "VAEEncodeTiled",
       "pos": [
-        835,
-        1264
+        885,
+        1605
       ],
       "size": [
-        350,
+        355,
         60
       ],
       "flags": {
@@ -1144,7 +1144,7 @@
           "slot_index": 0
         }
       ],
-      "title": "2K 分块编码（tile 512）",
+      "title": "分块编码",
       "properties": {
         "Node name for S&R": "VAEEncodeTiled"
       },
@@ -1159,11 +1159,11 @@
       "id": 27,
       "type": "KSampler",
       "pos": [
-        835,
-        1306
+        885,
+        1670
       ],
       "size": [
-        350,
+        355,
         265
       ],
       "flags": {},
@@ -1210,7 +1210,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段3：2K 结构精修（14步 / denoise 0.24）",
+      "title": "阶段 3 · 结构精修",
       "properties": {
         "Node name for S&R": "KSampler"
       },
@@ -1228,11 +1228,11 @@
       "id": 28,
       "type": "VAEDecodeTiled",
       "pos": [
-        835,
-        1590
+        885,
+        1990
       ],
       "size": [
-        350,
+        355,
         60
       ],
       "flags": {
@@ -1263,7 +1263,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段3 解码（tile 512）",
+      "title": "阶段 3 · 分块解码",
       "properties": {
         "Node name for S&R": "VAEDecodeTiled"
       },
@@ -1278,12 +1278,12 @@
       "id": 29,
       "type": "PreviewImage",
       "pos": [
-        1205,
-        1000
+        1275,
+        1185
       ],
       "size": [
         360,
-        930
+        795
       ],
       "flags": {},
       "order": 28,
@@ -1296,7 +1296,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 3：2K 超分锐化图",
+      "title": "检查窗 3 · 放大与精修",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -1306,11 +1306,11 @@
       "id": 30,
       "type": "Any Switch (rgthree)",
       "pos": [
-        1600,
-        905
+        1440,
+        1044
       ],
       "size": [
-        180,
+        235,
         36
       ],
       "flags": {
@@ -1345,7 +1345,7 @@
           "label": "IMAGE"
         }
       ],
-      "title": "自动路由：阶段3图 / 前段图",
+      "title": "自动路由 · 3 / 前段图像",
       "properties": {
         "Node name for S&R": "Any Switch (rgthree)"
       },
@@ -1355,11 +1355,11 @@
       "id": 31,
       "type": "Any Switch (rgthree)",
       "pos": [
-        1800,
-        905
+        1740,
+        1044
       ],
       "size": [
-        180,
+        235,
         36
       ],
       "flags": {
@@ -1393,7 +1393,7 @@
           "label": "LATENT"
         }
       ],
-      "title": "自动路由：阶段3潜空间 / 前段潜空间",
+      "title": "自动路由 · 3 / 前段潜空间",
       "properties": {
         "Node name for S&R": "Any Switch (rgthree)"
       },
@@ -1403,12 +1403,12 @@
       "id": 32,
       "type": "Power Lora Loader (rgthree)",
       "pos": [
-        1615,
-        1000
+        1715,
+        1185
       ],
       "size": [
-        410,
-        200
+        390,
+        230
       ],
       "flags": {},
       "order": 31,
@@ -1441,7 +1441,7 @@
           "slot_index": 1
         }
       ],
-      "title": "✨ 细节与质感（可选 · Add Lora）",
+      "title": "细节与质感（可选 · Add Lora）",
       "properties": {
         "Show Strengths": "Single Strength",
         "Match": "",
@@ -1460,11 +1460,11 @@
       "id": 33,
       "type": "KSampler",
       "pos": [
-        1615,
-        1460
+        1715,
+        1500
       ],
       "size": [
-        410,
+        390,
         265
       ],
       "flags": {},
@@ -1510,7 +1510,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段4：2K 微纹理精修（14步 / denoise 0.20）",
+      "title": "阶段 4 · 微纹理精修",
       "properties": {
         "Node name for S&R": "KSampler"
       },
@@ -1528,11 +1528,11 @@
       "id": 34,
       "type": "VAEDecodeTiled",
       "pos": [
-        1615,
-        1745
+        1715,
+        1850
       ],
       "size": [
-        410,
+        390,
         50
       ],
       "flags": {
@@ -1564,7 +1564,7 @@
           "slot_index": 0
         }
       ],
-      "title": "阶段4 解码（tile 512）",
+      "title": "阶段 4 · 分块解码",
       "properties": {
         "Node name for S&R": "VAEDecodeTiled"
       },
@@ -1579,12 +1579,12 @@
       "id": 35,
       "type": "PreviewImage",
       "pos": [
-        2045,
-        1000
+        2140,
+        1185
       ],
       "size": [
-        320,
-        455
+        335,
+        355
       ],
       "flags": {},
       "order": 34,
@@ -1597,7 +1597,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 4a：微纹理精修单图",
+      "title": "检查窗 4a · 精修后",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -1607,11 +1607,11 @@
       "id": 36,
       "type": "ImageStitch",
       "pos": [
-        1615,
-        1785
+        1715,
+        1940
       ],
       "size": [
-        410,
+        390,
         50
       ],
       "flags": {
@@ -1641,7 +1641,7 @@
           "slot_index": 0
         }
       ],
-      "title": "拼图：精修前 vs 精修后",
+      "title": "拼图 · 精修前后",
       "properties": {
         "Node name for S&R": "ImageStitch"
       },
@@ -1656,12 +1656,12 @@
       "id": 37,
       "type": "PreviewImage",
       "pos": [
-        2045,
-        1475
+        2140,
+        1625
       ],
       "size": [
-        320,
-        455
+        335,
+        355
       ],
       "flags": {},
       "order": 36,
@@ -1674,7 +1674,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 4b：精修前后对比",
+      "title": "检查窗 4b · 精修前后对比",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -1684,11 +1684,11 @@
       "id": 38,
       "type": "Any Switch (rgthree)",
       "pos": [
-        1375,
-        65
+        1475,
+        125
       ],
       "size": [
-        260,
+        353,
         60
       ],
       "flags": {
@@ -1722,7 +1722,7 @@
           "label": "IMAGE"
         }
       ],
-      "title": "自动路由：取最终成图",
+      "title": "自动路由 · 最终成图",
       "properties": {
         "Node name for S&R": "Any Switch (rgthree)"
       },
@@ -1732,11 +1732,11 @@
       "id": 39,
       "type": "EricKrea2DeGrid",
       "pos": [
-        1375,
-        105
+        1475,
+        207
       ],
       "size": [
-        260,
+        353,
         140
       ],
       "flags": {
@@ -1773,7 +1773,7 @@
           "slot_index": 2
         }
       ],
-      "title": "4K 放大前终版去网格（防放大伪影）",
+      "title": "末端放大前抑制网格",
       "properties": {
         "Node name for S&R": "EricKrea2DeGrid"
       },
@@ -1789,11 +1789,11 @@
       "id": 40,
       "type": "easy cleanGpuUsed",
       "pos": [
-        1375,
-        145
+        1475,
+        289
       ],
       "size": [
-        260,
+        353,
         50
       ],
       "flags": {
@@ -1818,7 +1818,7 @@
           "slot_index": 0
         }
       ],
-      "title": "清理显存（保护 8GB 显存跑 4K）",
+      "title": "放大前清理显存",
       "properties": {
         "Node name for S&R": "easy cleanGpuUsed"
       },
@@ -1828,12 +1828,12 @@
       "id": 41,
       "type": "SaveImage",
       "pos": [
-        1695,
-        65
+        1855,
+        125
       ],
       "size": [
-        325,
-        805
+        300,
+        800
       ],
       "flags": {},
       "order": 40,
@@ -1846,7 +1846,7 @@
         }
       ],
       "outputs": [],
-      "title": "💾 保存终版 4K PNG",
+      "title": "保存成品 PNG",
       "properties": {
         "Node name for S&R": "SaveImage"
       },
@@ -1858,12 +1858,12 @@
       "id": 43,
       "type": "PreviewImage",
       "pos": [
-        2040,
-        65
+        2185,
+        125
       ],
       "size": [
-        325,
-        805
+        290,
+        800
       ],
       "flags": {},
       "order": 42,
@@ -1876,7 +1876,7 @@
         }
       ],
       "outputs": [],
-      "title": "🔍 检查窗 5：终版 4K 成品预览",
+      "title": "检查窗 5 · 终版预览",
       "properties": {
         "Node name for S&R": "PreviewImage"
       },
@@ -1886,11 +1886,11 @@
       "id": 44,
       "type": "UpscaleModelLoader",
       "pos": [
-        1375,
-        195
+        1475,
+        385
       ],
       "size": [
-        300,
+        353,
         62
       ],
       "flags": {},
@@ -1907,7 +1907,7 @@
           "slot_index": 0
         }
       ],
-      "title": "4K 放大模型（开闸口3用 2x-AnimeSharpV4｜关闸口3可换 4x-AnimeSharp）",
+      "title": "末端放大模型 · 默认 2 倍",
       "properties": {
         "Node name for S&R": "UpscaleModelLoader"
       },
@@ -1919,11 +1919,11 @@
       "id": 45,
       "type": "ImageUpscaleWithModel",
       "pos": [
-        1375,
-        275
+        1475,
+        530
       ],
       "size": [
-        300,
+        353,
         50
       ],
       "flags": {
@@ -1953,7 +1953,7 @@
           "slot_index": 0
         }
       ],
-      "title": "🚀 方案二极速无损放大（~5-10秒）",
+      "title": "像素超分",
       "properties": {
         "Node name for S&R": "ImageUpscaleWithModel"
       },
@@ -1963,11 +1963,11 @@
       "id": 46,
       "type": "ImageScaleBy",
       "pos": [
-        1375,
-        320
+        1475,
+        625
       ],
       "size": [
-        300,
+        353,
         82
       ],
       "flags": {},
@@ -1990,7 +1990,7 @@
           "slot_index": 0
         }
       ],
-      "title": "控边至精准 4K（0.75=3840×2160｜1.0=原倍5K）",
+      "title": "末端缩放 · 默认 0.75",
       "properties": {
         "Node name for S&R": "ImageScaleBy"
       },
@@ -2003,11 +2003,11 @@
       "id": 47,
       "type": "easy cleanGpuUsed",
       "pos": [
-        1375,
-        420
+        1475,
+        809
       ],
       "size": [
-        300,
+        353,
         50
       ],
       "flags": {
@@ -2604,75 +2604,75 @@
   ],
   "groups": [
     {
-      "title": "总控台（锁同一画风 · 自由调 LoRA / Seed / 提示词）",
+      "title": "总控台 · 开关、种子、画幅与画风",
       "bounding": [
         20,
         20,
-        910,
-        870
+        940,
+        940
       ],
       "color": "#354f52",
-      "font_size": 22,
+      "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 1 · 构图与姿势检查（1K 极速）",
+      "title": "闸口 1 · 构图与姿势",
       "bounding": [
-        950,
+        990,
         20,
-        390,
-        870
+        430,
+        940
       ],
       "color": "#3f789e",
-      "font_size": 22,
+      "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 2 · 光影与氛围微调",
+      "title": "闸口 2 · 光影与氛围",
       "bounding": [
         20,
-        955,
-        780,
-        1000
+        1080,
+        810,
+        935
       ],
       "color": "#8c6d1f",
-      "font_size": 22,
+      "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 3 · 2K 超分与结构精修（8GB 安全上限）",
+      "title": "闸口 3 · 放大与结构精修",
       "bounding": [
-        820,
-        955,
-        760,
-        1000
+        860,
+        1080,
+        800,
+        935
       ],
       "color": "#4f6d7a",
-      "font_size": 22,
+      "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 4 · 微纹理精修（默认关闭，脸部不够精细时再开）",
+      "title": "闸口 4 · 微纹理精修",
       "bounding": [
-        1600,
-        955,
-        780,
-        1000
+        1690,
+        1080,
+        810,
+        935
       ],
       "color": "#3f6a4f",
-      "font_size": 22,
+      "font_size": 24,
       "flags": {}
     },
     {
-      "title": "闸口 5 · 方案二 4K 极速无损超分定稿（8GB 稳跑）",
+      "title": "闸口 5 · 超分与保存",
       "bounding": [
-        1360,
+        1450,
         20,
-        1020,
-        870
+        1050,
+        940
       ],
       "color": "#593930",
-      "font_size": 22,
+      "font_size": 24,
       "flags": {}
     }
   ],

@@ -1,10 +1,18 @@
-# LoRA 搭配手册 · Krea 2
+# 🎨 LoRA 搭配手册 · Krea 2
 
-下表列出了 59 款可选的 LoRA，并附上模型链接和参考图。
+**[🏠 返回首页](README.md)** · **[📥 工作流 JSON](07-Krea2-4K.json)** · **[📖 新手指南](工作流说明.md)**
 
-## 1. 主画风
+下表整理了 **59 款可选 LoRA**，按功能分为主画风、光影与细节三类，并附上原发布页链接与参考图。
 
-### 审美打底（百搭，可单用或垫在画师风下面）
+> **快速跳转**：[🖌️ 1. 主画风](#1-主画风) · [💡 2. 光影](#2-光影) · [✨ 3. 细节](#3-细节) · [🧩 4. 可用搭配](#4-可用搭配)
+
+---
+
+<a id="1-主画风"></a>
+
+## 🖌️ 1. 主画风
+
+### 🌟 审美打底（百搭，可单用或垫在画师风下面）
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -13,7 +21,7 @@
 | `NIJISIS_krea2_V_2.safetensors`<br>[Civitai](https://civitai.com/models/2863875?modelVersionId=3375347) | `0.35–0.55` | `NijiSIS` | **NIJISIS · Niji 动漫风**<br>清透上色，明暗色块分明，冷暖对比突出人物表情和发饰。 | [参考图](https://civitai.com/images/144398893) |
 | `krea2-masterpieces-v51.safetensors`<br>[Civitai](https://civitai.com/models/929497?modelVersionId=3077110) | `0.30–0.50` | `masterpiece, very aesthetic` | **Masterpiece 综合审美**<br>影响构图、配色和细节分布，适合尝试更完整的插画构图。 | [参考图](https://civitai.com/images/135097140) |
 
-### 日系精致画师风
+### 🌸 日系精致画师风
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -25,7 +33,7 @@
 | `z3zz4-k2-6_c1-st6000.safetensors`<br>[ModelScope](https://www.modelscope.cn/models/storyaura/z3zz4-k2-6/files) | `0.35–0.55` | 未列 | **Z3ZZ4 日系插画**<br>细线勾勒发丝与衣褶，阴影成块，色彩偏沉静，适合人物与室内场景。 | — |
 | `V1.safetensors`<br>[Civitai](https://civitai.com/models/2871557?modelVersionId=3244454) | `0.40–0.60` | `nk7style.` | **半写实 Niji 风**<br>保留动漫五官比例，用渐变明暗塑造鼻梁、脸颊与发丝，人物更立体。 发布页名称为 Semi-realistic Niji style。 | [参考图](https://civitai.com/images/140153865) |
 
-### 冷冽厚涂 / 大片张力 / 先锋艺术
+### ⚔️ 冷冽厚涂 / 大片张力 / 先锋艺术
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -37,7 +45,7 @@
 | `Mika_Pikazo_Krea2.safetensors`<br>[Civitai](https://civitai.com/models/1453194?modelVersionId=3327678) | `0.50–0.75` | 未列 | **Mika Pikazo 风**<br>高饱和撞色、几何图案与动感构图，适合潮流头像和视觉海报。 | [参考图](https://civitai.com/images/142820163) |
 | `Moebius_Krea2_c1-st4000.safetensors`<br>[Civitai](https://civitai.com/models/2767243?modelVersionId=3114948) | `0.50–0.75` | `m03b1us` | **墨比斯（Moebius）风**<br>法漫清线、细密轮廓与淡彩平涂，适合科幻世界、奇异道具和街景。 | [参考图](https://civitai.com/images/136254997) |
 
-### 水彩 / 复古动画 / 梦幻 / 半写实
+### 🎞️ 水彩 / 复古动画 / 梦幻 / 半写实
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -50,9 +58,13 @@
 | `Japanese-semi-realistic-anime-Krea2-v1.safetensors`<br>[Civitai](https://civitai.com/models/2965293?modelVersionId=3359804) | `0.45–0.65` | `Japanese semi-realistic anime` | **日系半写实 / 2.5D**<br>加强面部体积、发丝光泽与缎面衣料质感，介于动漫插画和写实人像之间。 | [参考图](https://civitai.com/images/143873457) |
 | `krea2Darkrealism_v1_fp16_r32.safetensors`<br>[工作流发布包](https://github.com/kailongshu/comfyui-krea2-workflow-05/releases/tag/v1.0) | `0.45–0.65` | 未列 | **Darkrealism 暗调写实**<br>偏摄影质感，强调深色衣物、环境阴影与侧光反差。本机试用时部分权重未加载。 | — |
 
-## 2. 光影
+---
 
-### MJ 专属光影
+<a id="2-光影"></a>
+
+## 💡 2. 光影
+
+### 💎 MJ 专属光影
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -61,7 +73,7 @@
 | `opalDream.safetensors`<br>[Civitai](https://civitai.com/models/2744307?modelVersionId=3086671) | `0.30–0.55` | `m1V8` | **Opal Dream**<br>用柔和高光、景深和梦幻色调塑造氛围，适合人物与超现实场景。 触发词取自系列说明。 | [参考图](https://civitai.com/images/135387151) |
 | `emerald.safetensors`<br>[Civitai](https://civitai.com/models/2744307?modelVersionId=3089657) | `0.30–0.55` | `m1V8` | **Emerald Reverie**<br>用柔和珠光和反射色丰富亮部，适合晶体、首饰和幻想题材。不会固定生成祖母绿配色。 | [参考图](https://civitai.com/images/135475853) |
 
-### 自然光与双向控光
+### 🌤️ 自然光与双向控光
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -70,7 +82,7 @@
 | `gobo_shadow_style.safetensors`<br>[Civitai](https://civitai.com/models/2821406?modelVersionId=3182629) | `0.30–0.55` | `gobo_shadow_style` | **Gobo 投影光**<br>模拟百叶窗、格栅、枝叶在脸部和墙面投下的有形阴影，适合强调光影图案。 | [参考图](https://civitai.com/images/138281008) |
 | `WarmLightSlider-KREA2_v1.safetensors`<br>[Civitai](https://civitai.com/models/2764310?modelVersionId=3111233) | `-0.60～+0.80` | 未列 | **Warm Light 冷暖滑块**<br>正值偏暖金色日光，负值偏冷暗。示例为正向暖光，想控制色温时可从零开始调。 | [参考图](https://civitai.com/images/136127722) |
 
-### 戏剧暗调与特色氛围光
+### 🌙 戏剧暗调与特色氛围光
 
 | LoRA 文件名与链接 | 叠加参考权重 | 触发词 | 画风与效果 | 参考图 |
 | :--- | :---: | :--- | :--- | :---: |
@@ -87,7 +99,11 @@
 | `cobalt-nightglow-lantern-comfy.safetensors`<br>[Hugging Face](https://huggingface.co/ilkerzgi/krea-2-cobalt-nightglow-lantern-lora) | `0.30–0.55` | `cobalt nightglow lantern style` | **Cobalt Nightglow 蓝夜灯火**<br>深钴蓝夜色衬托橙黄灯笼，让光源在水面、地面和周围物体上留下暖色反光。 | [参考图](https://huggingface.co/ilkerzgi/krea-2-cobalt-nightglow-lantern-lora/blob/main/images/ex_3.png) |
 | `Bioluminescent Glow .safetensors`<br>[Civitai](https://civitai.com/models/2840368?modelVersionId=3206186) | `0.30–0.55` | `bioglow` | **生物荧光**<br>在皮肤纹路、机械缝隙或植物脉络中加入自发光的线条，适合暗色科幻和奇幻题材。 | [参考图](https://civitai.com/images/139004148) |
 
-## 3. 细节
+---
+
+<a id="3-细节"></a>
+
+## ✨ 3. 细节
 
 使用细节 LoRA 时，先启用闸口 4，再点击细节槽里的 `Add Lora` 选择本机文件。
 
@@ -107,7 +123,11 @@
 | `skindetails_krea2_loraholic.safetensors`<br>[Civitai](https://civitai.com/models/2682644?modelVersionId=3097834) | `0.15–0.25` | 未列 | **Skin Detail 皮肤细节**<br>表现毛孔与细微肤质，适合写实近景和半写实人像，纯平涂插画可先关闭。 | [参考图](https://civitai.com/images/135715047) |
 | `Krea_2_in_real_krea2_3320272_epoch_20.safetensors`<br>[Civitai](https://civitai.com/models/1979448?modelVersionId=3341474) | `0.35–0.60` | `Kani2reR` | **Anime in Real 动漫与实景融合**<br>保留动漫人物线条，背景偏真实摄影。可搭配浅景深和散景，虚化程度随提示词而变。 词栏按该版本样图填写。 | [参考图](https://civitai.com/images/143270212) |
 
-## 4. 可用搭配
+---
+
+<a id="4-可用搭配"></a>
+
+## 🧩 4. 可用搭配
 
 以下 6 组沿用原手册，按主画风、光影、细节的顺序逐项尝试。使用光影槽时开启闸口 2，使用细节槽时开启闸口 4。
 
@@ -141,8 +161,9 @@
    - 光影　`amber-dusk-anime-comfy` (`0.35`) + `golden-backlit-haze-comfy` (`0.30`)
    - 细节　可不加，或仅加 `Detailer-KREA2` (`0.25`)
 
-### 常见搭配问题
+### ⚠️ 常见搭配问题
 
-- **人物轮廓变乱**　先保留一个主画风，再加辅助。厚涂与水彩或赛璐璐同时使用时，优先降低次要画风的强度。
-- **皮肤或背景偏离预期**　平涂插画先关皮肤纹理。需要清晰远景时，减少浅景深提示，比较开关 Anime in Real 与 Afterlight 的差异。
-- **暗部发黑或高光过曝**　先用一个光源确定方向和色温，再逐项加入环境光。固定种子做比较更容易找出影响最大的模型。
+> [!WARNING]
+> - **人物轮廓变乱**：先保留一个主画风，再加辅助。厚涂与水彩或赛璐璐同时使用时，优先降低次要画风的强度。
+> - **皮肤或背景偏离预期**：平涂插画先关皮肤纹理；需要清晰远景时，减少浅景深提示，比较开关 `Anime in Real` 与 `Afterlight` 的差异。
+> - **暗部发黑或高光过曝**：先用一个光源确定方向和色温，再逐项加入环境光；固定种子做比较更容易找出影响最大的模型。
