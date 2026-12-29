@@ -1,0 +1,2690 @@
+{
+  "last_node_id": 47,
+  "last_link_id": 74,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Fast Groups Muter (rgthree)",
+      "pos": [
+        35,
+        65
+      ],
+      "size": [
+        400,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "🎛️ 闸口总开关（勾选启用 闸口 2 / 3 / 4）",
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "^闸口 [234]",
+        "showNav": true,
+        "showAllGraphs": true,
+        "sort": "alphanumeric",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default",
+        "Node name for S&R": "Fast Groups Muter (rgthree)"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        35,
+        670
+      ],
+      "size": [
+        400,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "底模（4060 默认 nvfp4，也可换 fp8_scaled）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_nvfp4.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        35,
+        704
+      ],
+      "size": [
+        400,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "文本编码器 Qwen3-VL 4B FP8",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        35,
+        738
+      ],
+      "size": [
+        400,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            11,
+            21,
+            35,
+            42,
+            56
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Qwen Image VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        455,
+        65
+      ],
+      "size": [
+        460,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5,
+            13,
+            36,
+            48
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3,
+            14,
+            49
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "🎨 主画风（可选 · Add Lora）",
+      "properties": {
+        "Show Strengths": "Single Strength",
+        "Match": "",
+        "Node name for S&R": "Power Lora Loader (rgthree)"
+      },
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {},
+        ""
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [
+        35,
+        452
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            4,
+            6,
+            16,
+            37,
+            51
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "正向提示词",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "clean Japanese anime illustration, a calm young girl with silver-white bob hair standing by a sunlit window seat, wearing a cream knit sweater, soft afternoon light, delicate expressive eyes, crisp lineart, minimal quiet background"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        35,
+        772
+      ],
+      "size": [
+        400,
+        40
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            7,
+            17,
+            38,
+            52
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "空负向（Turbo 官方推荐）",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "Seed (rgthree)",
+      "pos": [
+        35,
+        212
+      ],
+      "size": [
+        400,
+        102
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SEED",
+          "type": "INT",
+          "links": [
+            9,
+            19,
+            40,
+            54
+          ],
+          "slot_index": 0,
+          "dir": 4
+        }
+      ],
+      "title": "全局统一 Seed",
+      "properties": {
+        "randomMax": 1125899906842624,
+        "randomMin": 0,
+        "showLastSeed": true,
+        "Node name for S&R": "Seed (rgthree)"
+      },
+      "widgets_values": [
+        -1,
+        "",
+        "",
+        "okay",
+        ""
+      ]
+    },
+    {
+      "id": 9,
+      "type": "EmptyLatentImage",
+      "pos": [
+        35,
+        330
+      ],
+      "size": [
+        400,
+        106
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "初始 1K 画幅（1280×720 → 2K 2560×1440 → 4K 3840×2160）",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1280,
+        720,
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "type": "Note",
+      "pos": [
+        35,
+        808
+      ],
+      "size": [
+        400,
+        70
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用指南",
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "同一画风 · 4K 多阶段超分精修工作台\n\n三个 LoRA 加载器均为空，可直接使用底模。如需搭配，在相应节点点击 Add Lora，选择本机文件并调整权重。\n\n1. 在左侧输入提示词，可选一款主画风。\n2. 暂时关闭闸口 2、3、4，查看闸口 1 的构图预览。满意后固定本次种子。\n3. 按需开启闸口 2 调光。打开闸口 3 做 2K 结构精修。需要进一步处理纹理时，再开启闸口 4。\n4. 闸口 5 自动放大并保存。初始画布为 1280 × 720 时，默认路线输出 3840 × 2160。关闭闸口 3 后，如需直出 4K，可将末端放大模型换为 4x-AnimeSharp，缩放保持 0.75。"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        965,
+        65
+      ],
+      "size": [
+        360,
+        265
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 9,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10,
+            18,
+            29
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段1：1K 构图（8步 / denoise 1.0）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261225,
+        "fixed",
+        8,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 12,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        965,
+        348
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12,
+            23,
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段1 解码（tile 512）",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "pos": [
+        965,
+        395
+      ],
+      "size": [
+        360,
+        475
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 1：1K 构图原图",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 14,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        35,
+        1000
+      ],
+      "size": [
+        410,
+        200
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "💡 光影与氛围（可选 · Add Lora）",
+      "properties": {
+        "Show Strengths": "Single Strength",
+        "Match": "",
+        "Node name for S&R": "Power Lora Loader (rgthree)"
+      },
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {},
+        ""
+      ]
+    },
+    {
+      "id": 15,
+      "type": "KSampler",
+      "pos": [
+        35,
+        1640
+      ],
+      "size": [
+        410,
+        265
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 16
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 19,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            20,
+            28
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段2：同画幅调光重绘（12步 / denoise 0.28）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261225,
+        "fixed",
+        12,
+        1.0,
+        "euler",
+        "simple",
+        0.28
+      ]
+    },
+    {
+      "id": 16,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        35,
+        1915
+      ],
+      "size": [
+        200,
+        40
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22,
+            24,
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段2 解码（tile 512）",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 17,
+      "type": "PreviewImage",
+      "pos": [
+        465,
+        1000
+      ],
+      "size": [
+        320,
+        455
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 2a：调光后单图",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 18,
+      "type": "ImageStitch",
+      "pos": [
+        245,
+        1915
+      ],
+      "size": [
+        200,
+        40
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 23
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "拼图：阶段1 vs 阶段2",
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": [
+        "right",
+        true,
+        4,
+        "white"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "PreviewImage",
+      "pos": [
+        465,
+        1475
+      ],
+      "size": [
+        320,
+        455
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 2b：调光前后对比",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 20,
+      "type": "Any Switch (rgthree)",
+      "pos": [
+        760,
+        905
+      ],
+      "size": [
+        180,
+        36
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "IMAGE",
+          "link": 26,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "IMAGE",
+          "link": 27,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "IMAGE",
+          "links": [
+            30,
+            45
+          ],
+          "slot_index": 0,
+          "dir": 4,
+          "label": "IMAGE"
+        }
+      ],
+      "title": "自动路由：阶段2图 / 阶段1图",
+      "properties": {
+        "Node name for S&R": "Any Switch (rgthree)"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 21,
+      "type": "Any Switch (rgthree)",
+      "pos": [
+        960,
+        905
+      ],
+      "size": [
+        180,
+        36
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "LATENT",
+          "link": 28,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "LATENT",
+          "link": 29,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "LATENT",
+          "links": [
+            47
+          ],
+          "slot_index": 0,
+          "dir": 4,
+          "label": "LATENT"
+        }
+      ],
+      "title": "自动路由：阶段2潜空间 / 阶段1潜空间",
+      "properties": {
+        "Node name for S&R": "Any Switch (rgthree)"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 22,
+      "type": "EricKrea2DeGrid",
+      "pos": [
+        835,
+        1000
+      ],
+      "size": [
+        350,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "removed_grid",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "title": "去 2px VAE 网格（放大前防放大伪影）",
+      "properties": {
+        "Node name for S&R": "EricKrea2DeGrid"
+      },
+      "widgets_values": [
+        true,
+        "auto",
+        0.02,
+        true,
+        10.0
+      ]
+    },
+    {
+      "id": 23,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        835,
+        1042
+      ],
+      "size": [
+        350,
+        62
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "4x-AnimeSharp（二次元专用）",
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "4x-AnimeSharp.pth"
+      ]
+    },
+    {
+      "id": 24,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        835,
+        1122
+      ],
+      "size": [
+        350,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 31
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "像素超分 4x",
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 25,
+      "type": "ImageScaleBy",
+      "pos": [
+        835,
+        1164
+      ],
+      "size": [
+        350,
+        82
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            34
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "缩至精确 2.0x（2560×1440 标准 2K）",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "lanczos",
+        0.5
+      ]
+    },
+    {
+      "id": 26,
+      "type": "VAEEncodeTiled",
+      "pos": [
+        835,
+        1264
+      ],
+      "size": [
+        350,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 34
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            39
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "2K 分块编码（tile 512）",
+      "properties": {
+        "Node name for S&R": "VAEEncodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 27,
+      "type": "KSampler",
+      "pos": [
+        835,
+        1306
+      ],
+      "size": [
+        350,
+        265
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 36
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 37
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 38
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 39
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 40,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            41,
+            46
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段3：2K 结构精修（14步 / denoise 0.24）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261225,
+        "fixed",
+        14,
+        1.0,
+        "euler",
+        "simple",
+        0.24
+      ]
+    },
+    {
+      "id": 28,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        835,
+        1590
+      ],
+      "size": [
+        350,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 41
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            43,
+            44
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段3 解码（tile 512）",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 29,
+      "type": "PreviewImage",
+      "pos": [
+        1205,
+        1000
+      ],
+      "size": [
+        360,
+        930
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 3：2K 超分锐化图",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 30,
+      "type": "Any Switch (rgthree)",
+      "pos": [
+        1600,
+        905
+      ],
+      "size": [
+        180,
+        36
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "IMAGE",
+          "link": 44,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "IMAGE",
+          "link": 45,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "IMAGE",
+          "links": [
+            58,
+            62
+          ],
+          "slot_index": 0,
+          "dir": 4,
+          "label": "IMAGE"
+        }
+      ],
+      "title": "自动路由：阶段3图 / 前段图",
+      "properties": {
+        "Node name for S&R": "Any Switch (rgthree)"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 31,
+      "type": "Any Switch (rgthree)",
+      "pos": [
+        1800,
+        905
+      ],
+      "size": [
+        180,
+        36
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "LATENT",
+          "link": 46,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "LATENT",
+          "link": 47,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "LATENT",
+          "links": [
+            53
+          ],
+          "slot_index": 0,
+          "dir": 4,
+          "label": "LATENT"
+        }
+      ],
+      "title": "自动路由：阶段3潜空间 / 前段潜空间",
+      "properties": {
+        "Node name for S&R": "Any Switch (rgthree)"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 32,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        1615,
+        1000
+      ],
+      "size": [
+        410,
+        200
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 48
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 49
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            50
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "✨ 细节与质感（可选 · Add Lora）",
+      "properties": {
+        "Show Strengths": "Single Strength",
+        "Match": "",
+        "Node name for S&R": "Power Lora Loader (rgthree)"
+      },
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {},
+        ""
+      ]
+    },
+    {
+      "id": 33,
+      "type": "KSampler",
+      "pos": [
+        1615,
+        1460
+      ],
+      "size": [
+        410,
+        265
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 50
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 51
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 52
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 53
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 54,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            55
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段4：2K 微纹理精修（14步 / denoise 0.20）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261225,
+        "fixed",
+        14,
+        1.0,
+        "euler",
+        "simple",
+        0.2
+      ]
+    },
+    {
+      "id": 34,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        1615,
+        1745
+      ],
+      "size": [
+        410,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 33,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 55
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 56
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            57,
+            59,
+            61
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "阶段4 解码（tile 512）",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 35,
+      "type": "PreviewImage",
+      "pos": [
+        2045,
+        1000
+      ],
+      "size": [
+        320,
+        455
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 57
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 4a：微纹理精修单图",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 36,
+      "type": "ImageStitch",
+      "pos": [
+        1615,
+        1785
+      ],
+      "size": [
+        410,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 35,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 58
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            60
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "拼图：精修前 vs 精修后",
+      "properties": {
+        "Node name for S&R": "ImageStitch"
+      },
+      "widgets_values": [
+        "right",
+        true,
+        4,
+        "white"
+      ]
+    },
+    {
+      "id": 37,
+      "type": "PreviewImage",
+      "pos": [
+        2045,
+        1475
+      ],
+      "size": [
+        320,
+        455
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 60
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 4b：精修前后对比",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 38,
+      "type": "Any Switch (rgthree)",
+      "pos": [
+        1375,
+        65
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "IMAGE",
+          "link": 61,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "IMAGE",
+          "link": 62,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "IMAGE",
+          "links": [
+            63
+          ],
+          "slot_index": 0,
+          "dir": 4,
+          "label": "IMAGE"
+        }
+      ],
+      "title": "自动路由：取最终成图",
+      "properties": {
+        "Node name for S&R": "Any Switch (rgthree)"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 39,
+      "type": "EricKrea2DeGrid",
+      "pos": [
+        1375,
+        105
+      ],
+      "size": [
+        260,
+        140
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            64
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "removed_grid",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "title": "4K 放大前终版去网格（防放大伪影）",
+      "properties": {
+        "Node name for S&R": "EricKrea2DeGrid"
+      },
+      "widgets_values": [
+        true,
+        "auto",
+        0.02,
+        true,
+        10.0
+      ]
+    },
+    {
+      "id": 40,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        1375,
+        145
+      ],
+      "size": [
+        260,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            69
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "清理显存（保护 8GB 显存跑 4K）",
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 41,
+      "type": "SaveImage",
+      "pos": [
+        1695,
+        65
+      ],
+      "size": [
+        325,
+        805
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 73
+        }
+      ],
+      "outputs": [],
+      "title": "💾 保存终版 4K PNG",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "krea2_4k_final"
+      ]
+    },
+    {
+      "id": 43,
+      "type": "PreviewImage",
+      "pos": [
+        2040,
+        65
+      ],
+      "size": [
+        325,
+        805
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 74
+        }
+      ],
+      "outputs": [],
+      "title": "🔍 检查窗 5：终版 4K 成品预览",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 44,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        1375,
+        195
+      ],
+      "size": [
+        300,
+        62
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            70
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "4K 放大模型（开闸口3用 2x-AnimeSharpV4｜关闸口3可换 4x-AnimeSharp）",
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "2x-AnimeSharpV4_Fast_RCAN_PU.safetensors"
+      ]
+    },
+    {
+      "id": 45,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1375,
+        275
+      ],
+      "size": [
+        300,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 70
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            71
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "🚀 方案二极速无损放大（~5-10秒）",
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 46,
+      "type": "ImageScaleBy",
+      "pos": [
+        1375,
+        320
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 71
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            72
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "控边至精准 4K（0.75=3840×2160｜1.0=原倍5K）",
+      "properties": {
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "lanczos",
+        0.75
+      ]
+    },
+    {
+      "id": 47,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        1375,
+        420
+      ],
+      "size": [
+        300,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 72
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            73,
+            74
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "收尾清理显存",
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      3,
+      0,
+      5,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      5,
+      1,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      6,
+      0,
+      7,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      5,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      6,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      7,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      9,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      9,
+      8,
+      0,
+      11,
+      4,
+      "INT"
+    ],
+    [
+      10,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      11,
+      4,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      12,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      5,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      5,
+      1,
+      14,
+      1,
+      "CLIP"
+    ],
+    [
+      15,
+      14,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      6,
+      0,
+      15,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      17,
+      7,
+      0,
+      15,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      11,
+      0,
+      15,
+      3,
+      "LATENT"
+    ],
+    [
+      19,
+      8,
+      0,
+      15,
+      4,
+      "INT"
+    ],
+    [
+      20,
+      15,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      4,
+      0,
+      16,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      12,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      16,
+      0,
+      18,
+      1,
+      "IMAGE"
+    ],
+    [
+      25,
+      18,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      16,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      12,
+      0,
+      20,
+      1,
+      "IMAGE"
+    ],
+    [
+      28,
+      15,
+      0,
+      21,
+      0,
+      "LATENT"
+    ],
+    [
+      29,
+      11,
+      0,
+      21,
+      1,
+      "LATENT"
+    ],
+    [
+      30,
+      20,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      23,
+      0,
+      24,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      32,
+      22,
+      0,
+      24,
+      1,
+      "IMAGE"
+    ],
+    [
+      33,
+      24,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      34,
+      25,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ],
+    [
+      35,
+      4,
+      0,
+      26,
+      1,
+      "VAE"
+    ],
+    [
+      36,
+      5,
+      0,
+      27,
+      0,
+      "MODEL"
+    ],
+    [
+      37,
+      6,
+      0,
+      27,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      38,
+      7,
+      0,
+      27,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      39,
+      26,
+      0,
+      27,
+      3,
+      "LATENT"
+    ],
+    [
+      40,
+      8,
+      0,
+      27,
+      4,
+      "INT"
+    ],
+    [
+      41,
+      27,
+      0,
+      28,
+      0,
+      "LATENT"
+    ],
+    [
+      42,
+      4,
+      0,
+      28,
+      1,
+      "VAE"
+    ],
+    [
+      43,
+      28,
+      0,
+      29,
+      0,
+      "IMAGE"
+    ],
+    [
+      44,
+      28,
+      0,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      45,
+      20,
+      0,
+      30,
+      1,
+      "IMAGE"
+    ],
+    [
+      46,
+      27,
+      0,
+      31,
+      0,
+      "LATENT"
+    ],
+    [
+      47,
+      21,
+      0,
+      31,
+      1,
+      "LATENT"
+    ],
+    [
+      48,
+      5,
+      0,
+      32,
+      0,
+      "MODEL"
+    ],
+    [
+      49,
+      5,
+      1,
+      32,
+      1,
+      "CLIP"
+    ],
+    [
+      50,
+      32,
+      0,
+      33,
+      0,
+      "MODEL"
+    ],
+    [
+      51,
+      6,
+      0,
+      33,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      52,
+      7,
+      0,
+      33,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      53,
+      31,
+      0,
+      33,
+      3,
+      "LATENT"
+    ],
+    [
+      54,
+      8,
+      0,
+      33,
+      4,
+      "INT"
+    ],
+    [
+      55,
+      33,
+      0,
+      34,
+      0,
+      "LATENT"
+    ],
+    [
+      56,
+      4,
+      0,
+      34,
+      1,
+      "VAE"
+    ],
+    [
+      57,
+      34,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ],
+    [
+      58,
+      30,
+      0,
+      36,
+      0,
+      "IMAGE"
+    ],
+    [
+      59,
+      34,
+      0,
+      36,
+      1,
+      "IMAGE"
+    ],
+    [
+      60,
+      36,
+      0,
+      37,
+      0,
+      "IMAGE"
+    ],
+    [
+      61,
+      34,
+      0,
+      38,
+      0,
+      "IMAGE"
+    ],
+    [
+      62,
+      30,
+      0,
+      38,
+      1,
+      "IMAGE"
+    ],
+    [
+      63,
+      38,
+      0,
+      39,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      40,
+      0,
+      45,
+      1,
+      "IMAGE"
+    ],
+    [
+      70,
+      44,
+      0,
+      45,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      71,
+      45,
+      0,
+      46,
+      0,
+      "IMAGE"
+    ],
+    [
+      72,
+      46,
+      0,
+      47,
+      0,
+      "IMAGE"
+    ],
+    [
+      73,
+      47,
+      0,
+      41,
+      0,
+      "IMAGE"
+    ],
+    [
+      74,
+      47,
+      0,
+      43,
+      0,
+      "IMAGE"
+    ],
+    [
+      64,
+      39,
+      0,
+      40,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "总控台（锁同一画风 · 自由调 LoRA / Seed / 提示词）",
+      "bounding": [
+        20,
+        20,
+        910,
+        870
+      ],
+      "color": "#354f52",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "闸口 1 · 构图与姿势检查（1K 极速）",
+      "bounding": [
+        950,
+        20,
+        390,
+        870
+      ],
+      "color": "#3f789e",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "闸口 2 · 光影与氛围微调",
+      "bounding": [
+        20,
+        955,
+        780,
+        1000
+      ],
+      "color": "#8c6d1f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "闸口 3 · 2K 超分与结构精修（8GB 安全上限）",
+      "bounding": [
+        820,
+        955,
+        760,
+        1000
+      ],
+      "color": "#4f6d7a",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "闸口 4 · 微纹理精修（默认关闭，脸部不够精细时再开）",
+      "bounding": [
+        1600,
+        955,
+        780,
+        1000
+      ],
+      "color": "#3f6a4f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "闸口 5 · 方案二 4K 极速无损超分定稿（8GB 稳跑）",
+      "bounding": [
+        1360,
+        20,
+        1020,
+        870
+      ],
+      "color": "#593930",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.45,
+      "offset": [
+        40,
+        60
+      ]
+    }
+  },
+  "version": 0.4
+}

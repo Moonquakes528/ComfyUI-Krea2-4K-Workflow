@@ -1,0 +1,12 @@
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.gguf
+*.onnx
+*.metadata.json
+.env*
+.DS_Store
+output/
+input/
